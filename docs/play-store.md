@@ -23,6 +23,9 @@ Package `com.homilabs.phonemanager` (cannot change after the first upload). Orga
 - 15 Nov 2026: Homi uploaded the graphics and the 1.0.0 (1) bundle. QUERY_ALL_PACKAGES declaration saved (core
   purpose: device/app management; usage: app functionality; video link above). Production release 1 (1.0.0) in
   178 countries sent for review (11 changes); managed publishing off, so it goes live on approval.
+- 26 Nov 2026: 1.0.1 (2) built (`releases/v1.0.1-2/`) with the new homidev graphics (launcher icon, home card art);
+  new `store/play-icon-512.png` and `store/feature-graphic.png` made. Not uploaded yet; screenshot 01-dashboard still
+  shows the 1.0.0 card icons (retake on the Oppo).
 
 ## Signing
 - Upload key `.secrets/phonemanager-upload.keystore`, alias `phonemanager-upload` (gitignored; password in

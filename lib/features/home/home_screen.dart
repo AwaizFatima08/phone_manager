@@ -29,18 +29,32 @@ class HomeScreen extends ConsumerWidget {
     final tools = <_Tool>[
       _Tool(
         Icons.sd_storage_outlined,
+        image: _ToolArt.storage,
         l10n.storageTool,
         _storageSummary(context, ref),
         const StorageScreen(),
       ),
       _Tool(
         Icons.battery_charging_full,
+        image: _ToolArt.battery,
         l10n.powerTool,
         _powerSummary(context, ref),
         const PowerScreen(),
       ),
-      _Tool(Icons.apps, l10n.appsTool, _appsSummary(context, ref), const AppListScreen()),
-      _Tool(Icons.memory, l10n.memoryTool, _memorySummary(context, ref), const MemoryScreen()),
+      _Tool(
+        Icons.apps,
+        image: _ToolArt.apps,
+        l10n.appsTool,
+        _appsSummary(context, ref),
+        const AppListScreen(),
+      ),
+      _Tool(
+        Icons.memory,
+        image: _ToolArt.memory,
+        l10n.memoryTool,
+        _memorySummary(context, ref),
+        const MemoryScreen(),
+      ),
       _Tool(
         Icons.cleaning_services_outlined,
         l10n.cacheTool,
@@ -49,13 +63,14 @@ class HomeScreen extends ConsumerWidget {
       ),
       _Tool(
         Icons.privacy_tip_outlined,
+        image: _ToolArt.permissions,
         l10n.permissionsTool,
         _permissionsSummary(context, ref),
         const PermissionsScreen(),
       ),
     ];
     // Cards grow with the phone's font size: two lines of title and two of summary must fit.
-    final cardHeight = 64 + MediaQuery.textScalerOf(context).scale(96);
+    final cardHeight = 72 + MediaQuery.textScalerOf(context).scale(96);
     return Scaffold(
       appBar: AppBar(title: Text(l10n.appTitle), actions: const [OverflowMenu()]),
       body: CustomScrollView(
@@ -133,10 +148,22 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
+/// Tool card art from homidev (Z-Image cutouts, see assets/ASSET-REGISTER.md); Cache cleaner keeps its Material icon.
+abstract final class _ToolArt {
+  static const storage = 'assets/icons/20261126-1445-phone-manager-icon-01_cutout.png';
+  static const battery = 'assets/icons/20261126-1445-phone-manager-icon-02_cutout.png';
+  static const apps = 'assets/icons/20261126-1445-phone-manager-icon-03_cutout.png';
+  static const memory = 'assets/icons/20261126-1450-phone-manager-icon-01_cutout.png';
+  static const permissions = 'assets/icons/20261126-1450-phone-manager-icon-03_cutout.png';
+}
+
 class _Tool {
-  const _Tool(this.icon, this.title, this.summary, this.screen);
+  const _Tool(this.icon, this.title, this.summary, this.screen, {this.image});
 
   final IconData icon;
+
+  /// Asset path of the card's art; null shows [icon].
+  final String? image;
   final String title;
   final String summary;
   final Widget screen;
@@ -162,7 +189,7 @@ class _ToolCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(tool.icon, size: 32, color: theme.colorScheme.primary),
+              _ToolIcon(tool: tool),
               const Spacer(),
               Text(
                 tool.title,
@@ -181,6 +208,30 @@ class _ToolCard extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _ToolIcon extends StatelessWidget {
+  const _ToolIcon({required this.tool});
+
+  final _Tool tool;
+
+  static const _size = 40.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final fallback = Icon(tool.icon, size: _size, color: Theme.of(context).colorScheme.primary);
+    final image = tool.image;
+    if (image == null) return fallback;
+    final px = (_size * MediaQuery.devicePixelRatioOf(context)).round();
+    return Image.asset(
+      image,
+      width: _size,
+      height: _size,
+      cacheWidth: px,
+      excludeFromSemantics: true,
+      errorBuilder: (_, _, _) => fallback,
     );
   }
 }
